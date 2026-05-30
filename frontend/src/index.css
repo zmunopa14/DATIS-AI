@@ -1,0 +1,446 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-uz-navy: #0c2340;
+  --color-uz-gold: #e5b73b;
+  --color-uz-blue: #1d4ed8;
+}
+
+body {
+  font-family: 'Inter', 'Outfit', sans-serif;
+  @apply antialiased overflow-x-hidden transition-colors duration-300;
+}
+
+/* Base Light and Dark background gradient styles */
+/* Base Light and Dark background gradient styles with shift animations */
+@keyframes bg-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.light-theme-bg {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(186, 230, 253, 0.4) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(233, 213, 255, 0.45) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(167, 243, 208, 0.4) 0px, transparent 50%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(248, 250, 252, 0.8));
+  background-size: 200% 200%;
+  animation: bg-shift 18s ease infinite;
+}
+
+.dark-theme-bg {
+  background-color: #020617;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(30, 27, 75, 0.65) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(15, 23, 42, 0.85) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(6, 78, 59, 0.55) 0px, transparent 50%);
+  background-size: 200% 200%;
+  animation: bg-shift 22s ease infinite;
+}
+
+/* Floating animated mesh blobs */
+.blob-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  pointer-events: none;
+  transition: all 1.5s ease-in-out;
+}
+
+.light .blob {
+  mix-blend-mode: multiply;
+  opacity: 0.25;
+}
+
+@keyframes blob-drift-1 {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  33% { transform: translate(80px, 60px) scale(1.15) rotate(120deg); }
+  66% { transform: translate(-60px, 90px) scale(0.85) rotate(240deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(360deg); }
+}
+
+@keyframes blob-drift-2 {
+  0% { transform: translate(0px, 0px) scale(1.1) rotate(0deg); }
+  33% { transform: translate(-100px, -50px) scale(0.9) rotate(-120deg); }
+  66% { transform: translate(70px, -90px) scale(1.2) rotate(-240deg); }
+  100% { transform: translate(0px, 0px) scale(1.1) rotate(-360deg); }
+}
+
+@keyframes blob-drift-3 {
+  0% { transform: translate(0px, 0px) scale(0.9) rotate(0deg); }
+  50% { transform: translate(50px, -70px) scale(1.1) rotate(180deg); }
+  100% { transform: translate(0px, 0px) scale(0.9) rotate(360deg); }
+}
+
+.blob-1 {
+  animation: blob-drift-1 22s infinite alternate ease-in-out;
+}
+
+.blob-2 {
+  animation: blob-drift-2 26s infinite alternate ease-in-out;
+}
+
+.blob-3 {
+  animation: blob-drift-3 18s infinite alternate ease-in-out;
+}
+
+/* Premium card backdrop blur - Dark Mode defaults */
+.glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.7) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-emergency {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(127, 29, 29, 0.15);
+}
+
+/* Light mode overrides */
+.light .glass {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+.light .glass-light {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+
+.light .glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.95) 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 10px 30px 0 rgba(15, 23, 42, 0.06) !important;
+}
+
+.light .glass-emergency {
+  background: linear-gradient(135deg, rgba(254, 242, 242, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%) !important;
+  border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  box-shadow: 0 10px 30px 0 rgba(239, 68, 68, 0.08) !important;
+}
+
+/* Text and BG Overrides for Light Mode */
+.light .text-white {
+  color: #0f172a !important;
+}
+.light .text-slate-100 {
+  color: #0f172a !important;
+}
+.light .text-slate-200 {
+  color: #1e293b !important;
+}
+.light .text-slate-300 {
+  color: #334155 !important;
+}
+.light .text-slate-400 {
+  color: #475569 !important;
+}
+.light .bg-slate-950 {
+  background-color: #f8fafc !important;
+}
+.light .bg-slate-900 {
+  background-color: #ffffff !important;
+}
+.light .bg-slate-900\/60 {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+}
+.light .bg-slate-900\/80 {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+}
+.light .bg-slate-900\/90 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+.light .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+}
+.light .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.06) !important;
+}
+.light .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+.light .border-white\/20 {
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+.light .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Custom animated glow pulses */
+.emergency-glow {
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+  animation: pulse-glow 2s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+  }
+}
+
+/* Background grid styling */
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.light .grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.02) 1px, transparent 1px) !important;
+}
+
+/* Keyframe animations for snake slither and scorpion tilt */
+@keyframes snake-slither {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-5px) rotate(2deg) scaleX(1.02);
+  }
+  50% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  75% {
+    transform: translateY(4px) rotate(1.5deg) scaleX(0.98);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes scorpion-crawl {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(2px, -3px) rotate(1deg);
+  }
+  40% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(3px, 1px) rotate(2deg);
+  }
+  80% {
+    transform: translate(-2px, -2px) rotate(-1.5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes float-gentle {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-slither {
+  animation: snake-slither 4s infinite ease-in-out;
+}
+
+.animate-crawl {
+  animation: scorpion-crawl 5s infinite ease-in-out;
+}
+
+.animate-float {
+  animation: float-gentle 6s infinite ease-in-out;
+}
+
+.snake-wiggle {
+  transition: transform 0.3s ease;
+}
+
+.snake-wiggle:hover {
+  animation: snake-slither 0.8s infinite ease-in-out;
+  cursor: pointer;
+}
+
+.scorpion-shake {
+  transition: transform 0.3s ease;
+}
+
+.scorpion-shake:hover {
+  animation: scorpion-crawl 0.6s infinite ease-in-out;
+  cursor: pointer;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.8);
+}
+.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+/* Specimen scanner laser line animation */
+@keyframes laser-scan {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+.animate-laser-scan {
+  animation: laser-scan 2.5s infinite linear;
+}
+
+/* Background drift animations for medical icons and images */
+@keyframes float-icon-1 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(30px, -40px) rotate(180deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes float-icon-2 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-40px, 30px) rotate(-180deg); }
+  100% { transform: translate(0, 0) rotate(-360deg); }
+}
+
+@keyframes float-pic-1 {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); }
+  50% { transform: translateY(-15px) rotate(3deg) scale(1.02); }
+  100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
+
+@keyframes float-pic-2 {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); }
+  50% { transform: translateY(15px) rotate(-3deg) scale(0.98); }
+  100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
+
+.animate-float-icon-1 {
+  animation: float-icon-1 30s infinite ease-in-out;
+}
+
+.animate-float-icon-2 {
+  animation: float-icon-2 35s infinite ease-in-out;
+}
+
+.animate-float-picture-1 {
+  animation: float-pic-1 25s infinite ease-in-out;
+}
+
+.animate-float-picture-2 {
+  animation: float-pic-2 28s infinite ease-in-out;
+}
+
+/* Wiggling WhatsApp floating button animation */
+@keyframes wiggle-whatsapp {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  5%, 15%, 25% { transform: scale(1.08) rotate(-6deg); }
+  10%, 20%, 30% { transform: scale(1.08) rotate(6deg); }
+  35% { transform: scale(1) rotate(0deg); }
+}
+
+.animate-wiggle-wa {
+  animation: wiggle-whatsapp 4s infinite ease-in-out;
+}
+
+/* Flashing Red Animation for Patient Enquiries */
+@keyframes flash-red {
+  0% {
+    background-color: rgba(127, 29, 29, 0.15);
+    border-color: rgba(239, 68, 68, 0.2);
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.1);
+  }
+  50% {
+    background-color: rgba(220, 38, 38, 0.35);
+    border-color: rgba(239, 68, 68, 0.7);
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.4);
+  }
+  100% {
+    background-color: rgba(127, 29, 29, 0.15);
+    border-color: rgba(239, 68, 68, 0.2);
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.1);
+  }
+}
+
+@keyframes flash-red-light {
+  0% {
+    background-color: rgba(254, 242, 242, 0.5);
+    border-color: rgba(239, 68, 68, 0.25);
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.05);
+  }
+  50% {
+    background-color: rgba(254, 226, 226, 0.95);
+    border-color: rgba(239, 68, 68, 0.8);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
+  }
+  100% {
+    background-color: rgba(254, 242, 242, 0.5);
+    border-color: rgba(239, 68, 68, 0.25);
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.05);
+  }
+}
+
+.animate-flash-red {
+  animation: flash-red 1.8s infinite ease-in-out;
+  border-width: 1px;
+}
+
+.light .animate-flash-red {
+  animation: flash-red-light 1.8s infinite ease-in-out !important;
+}
+
+

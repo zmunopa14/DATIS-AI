@@ -1,0 +1,127 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Session {
+  id           String    @id @default(uuid())
+  passwordHash String?
+  waId         String?   @unique // WhatsApp ID/phone number binding
+  userType     String    // PUBLIC | HEALTH_PROF | TRAINEE
+  profession   String?   // "Pharmacist", "Doctor", etc. No name.
+  language     String    // EN | SN | BOTH
+  province     String?   // Optional, for epidemiology
+  district     String?   // Optional, for epidemiology
+  createdAt    DateTime  @default(now())
+  lastActive   DateTime  @updatedAt
+  messages     Message[]
+}
+
+model Message {
+  id              String   @id @default(uuid())
+  sessionId       String
+  session         Session  @relation(fields: [sessionId], references: [id])
+  role            String   // USER | ASSISTANT | SYSTEM
+  content         String
+  riskLevel       String?  // LOW | CAUTION | HIGH | EMERGENCY
+  sources         String   // JSON string of source citations array (e.g. '["EDLIZ 2022", "AFRITOX"]')
+  isEscalated     Boolean  @default(false)
+  confidenceScore Float?
+  createdAt       DateTime @default(now())
+}
+
+model StaffUser {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         String   // SUPER_ADMIN | PHARMACIST | TRAINEE
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model KnowledgeBaseEntry {
+  id                String   @id @default(uuid())
+  name              String
+  aliases           String   // JSON string of arrays
+  category          String   // DRUG | TOXIN | PLANT | ANIMAL | CHEMICAL
+  toxicityProfile   String
+  symptoms          String
+  management        String
+  antidote          String?
+  doNotDo           String?  // Critical don'ts
+  localAvailability String?  // Zimbabwe-specific availability
+  sources           String   // JSON string of arrays
+  lastReviewed      DateTime
+  reviewedBy        String   // Staff user ID
+  isActive          Boolean  @default(true)
+  embedding         String?  // JSON string of array
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Medicine {
+  id                String   @id @default(uuid())
+  genericName       String
+  brandNames        String   // JSON string of arrays
+  drugClass         String
+  uses              String
+  sideEffects       String
+  seriousADRs       String
+  overdoseProfile   String
+  antidote          String?
+  interactions      String
+  contraindications String
+  pregnancyCategory String?
+  onEDLIZ           Boolean  @default(false)
+  sources           String   // JSON string of arrays
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+}
+
+model EscalationCase {
+  id           String    @id @default(uuid())
+  sessionId    String
+  messageId    String
+  reason       String    // Why escalated
+  riskLevel    String    // LOW | CAUTION | HIGH | EMERGENCY
+  status       String    // PENDING | REVIEWED | RESOLVED
+  reviewNote   String?
+  reviewedBy   String?   // Staff ID
+  resolvedAt   DateTime?
+  createdAt    DateTime  @default(now())
+}
+
+model QueryAuditLog {
+  id            String   @id @default(uuid())
+  province      String?
+  district      String?
+  userType      String
+  language      String
+  queryCategory String   // What type of question
+  riskLevel     String
+  wasEscalated  Boolean
+  responseTime  Int      // milliseconds
+  createdAt     DateTime @default(now())
+}
+
+model Enquiry {
+  id             String    @id @default(uuid())
+  sessionId      String?   @unique
+  age            String
+  province       String
+  district       String
+  symptoms       String    // list of symptoms or description
+  description    String
+  photoPath      String?
+  source         String    // "FORM" | "AI_CHAT" | "WHATSAPP"
+  status         String    @default("PENDING") // PENDING | RESPONDED
+  response       String?
+  respondedBy    String?
+  respondedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
